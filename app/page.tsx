@@ -19,21 +19,33 @@ type Workout = {
   exercises: Exercise[];
 };
 
+type Difficulty = "easy" | "medium" | "hard";
+type ToningFocus = "full" | "upper" | "lower";
+type WorkoutType = "toning" | "cardio" | "calisthenics" | "cyclingProgram";
+
 type LibraryExercise = {
   name: string;
   sets: string;
   reps: string;
+  notes?: string;
 };
 
 type LibraryWorkout = {
   title: string;
   notes: string;
   duration: number;
-  difficulty: "easy" | "medium" | "hard";
+  difficulty: Difficulty;
   exercises: LibraryExercise[];
 };
 
-const STORAGE_KEY = "workout-recorder-generator-v6";
+type WorkoutLibrary = {
+  toning: Record<ToningFocus, LibraryWorkout[]>;
+  cardio: LibraryWorkout[];
+  calisthenics: LibraryWorkout[];
+  cyclingProgram: LibraryWorkout[];
+};
+
+const STORAGE_KEY = "workout-recorder-generator-v7";
 
 const COLORS = {
   page: "#f4f9ff",
@@ -48,7 +60,7 @@ const COLORS = {
   white: "#ffffff",
 };
 
-const WORKOUT_LIBRARY = {
+const WORKOUT_LIBRARY: WorkoutLibrary = {
   toning: {
     full: [
       {
@@ -421,6 +433,83 @@ const WORKOUT_LIBRARY = {
       ],
     },
   ],
+
+  cyclingProgram: [
+    {
+      title: "Cycling Program",
+      duration: 45,
+      difficulty: "medium",
+      notes:
+        "Warmup Circuit: rest up to 30 sec between sets, 10–15 sec between exercises, then 30 sec before plyometrics. Plyometrics Circuit: rest up to 2 min between sets, 1 min between exercises, then up to 2 min before strength. Strength Circuit: rest up to 40 sec between sets, 20 sec between exercises, then 1 min before conditioning. Conditioning Circuit: rest up to 40 sec between sets, 20 sec between exercises.",
+      exercises: [
+        {
+          name: "Warmup Circuit — Forearm Plank Ankle Rock",
+          sets: "3",
+          reps: "10–15",
+        },
+        {
+          name: "Warmup Circuit — Loaded Beast Push-Up",
+          sets: "3",
+          reps: "5–10",
+        },
+        {
+          name: "Warmup Circuit — Inchworm Walkout",
+          sets: "3",
+          reps: "3–5",
+        },
+        {
+          name: "Warmup Circuit — Beast Crawl",
+          sets: "3",
+          reps: "15 sec forward + 15 sec backward",
+        },
+        {
+          name: "Warmup Circuit — Windmill",
+          sets: "3",
+          reps: "3–5 per side",
+        },
+        {
+          name: "Plyometrics Circuit — Tuck Jump",
+          sets: "2",
+          reps: "3–7",
+        },
+        {
+          name: "Plyometrics Circuit — Split Lunge Jump",
+          sets: "3",
+          reps: "3–7 per leg",
+        },
+        {
+          name: "Strength Circuit — Tempo Push-Up",
+          sets: "2–4",
+          reps: "8–12",
+        },
+        {
+          name: "Strength Circuit — Tempo Split Squat",
+          sets: "2–4",
+          reps: "8–12 per leg",
+        },
+        {
+          name: "Strength Circuit — Hollow Knee Tuck",
+          sets: "2–4",
+          reps: "8–12",
+        },
+        {
+          name: "Strength Circuit — Superman Pulse",
+          sets: "1–2",
+          reps: "5–8",
+        },
+        {
+          name: "Conditioning Circuit — Sprinter Sit-Up",
+          sets: "2–4",
+          reps: "8–12 per side",
+        },
+        {
+          name: "Conditioning Circuit — Single-Leg Romanian Deadlift to Sprinter Stance",
+          sets: "3",
+          reps: "5–8 per side",
+        },
+      ],
+    },
+  ],
 };
 
 function todayISO() {
@@ -449,21 +538,24 @@ function emptyExercise(): Exercise {
 }
 
 function getClosestWorkout(
-  workoutType: string,
-  difficulty: "easy" | "medium" | "hard",
+  workoutType: WorkoutType,
+  difficulty: Difficulty,
   duration: number,
-  toningFocus: "full" | "upper" | "lower"
+  toningFocus: ToningFocus
 ): LibraryWorkout | null {
   let options: LibraryWorkout[] = [];
 
   if (workoutType === "toning") {
-    options = WORKOUT_LIBRARY.toning[toningFocus] || [];
+    options = WORKOUT_LIBRARY.toning[toningFocus];
+  } else if (workoutType === "cardio") {
+    options = WORKOUT_LIBRARY.cardio;
+  } else if (workoutType === "calisthenics") {
+    options = WORKOUT_LIBRARY.calisthenics;
   } else {
-    options =
-      WORKOUT_LIBRARY[workoutType as keyof typeof WORKOUT_LIBRARY] as LibraryWorkout[];
+    options = WORKOUT_LIBRARY.cyclingProgram;
   }
 
-  if (!options || options.length === 0) return null;
+  if (options.length === 0) return null;
 
   let sameDifficulty = options.filter((w) => w.difficulty === difficulty);
   if (sameDifficulty.length === 0) sameDifficulty = options;
@@ -541,9 +633,9 @@ export default function Home() {
   const [title, setTitle] = useState("");
   const [workoutNotes, setWorkoutNotes] = useState("");
   const [exercises, setExercises] = useState<Exercise[]>([emptyExercise()]);
-  const [workoutType, setWorkoutType] = useState("toning");
-  const [toningFocus, setToningFocus] = useState<"full" | "upper" | "lower">("full");
-  const [difficulty, setDifficulty] = useState<"easy" | "medium" | "hard">("easy");
+  const [workoutType, setWorkoutType] = useState<WorkoutType>("toning");
+  const [toningFocus, setToningFocus] = useState<ToningFocus>("full");
+  const [difficulty, setDifficulty] = useState<Difficulty>("easy");
   const [duration, setDuration] = useState("20");
   const [exportText, setExportText] = useState("");
 
@@ -594,7 +686,15 @@ export default function Home() {
 
     const focusText =
       workoutType === "toning"
-        ? ` ${toningFocus === "full" ? "Full body" : toningFocus === "upper" ? "Upper body" : "Lower body"} focus.`
+        ? ` ${
+            toningFocus === "full"
+              ? "Full body"
+              : toningFocus === "upper"
+              ? "Upper body"
+              : "Lower body"
+          } focus.`
+        : workoutType === "cyclingProgram"
+        ? " Cycling-specific program."
         : "";
 
     setWorkoutNotes(
@@ -608,7 +708,7 @@ export default function Home() {
         sets: ex.sets,
         reps: ex.reps,
         weight: "",
-        notes: "",
+        notes: ex.notes || "",
       }))
     );
   }
@@ -704,7 +804,7 @@ export default function Home() {
             <br />
             <select
               value={workoutType}
-              onChange={(e) => setWorkoutType(e.target.value)}
+              onChange={(e) => setWorkoutType(e.target.value as WorkoutType)}
               style={{
                 padding: 10,
                 marginTop: 4,
@@ -718,6 +818,7 @@ export default function Home() {
               <option value="toning">Toning</option>
               <option value="cardio">Cardio</option>
               <option value="calisthenics">Calisthenics</option>
+              <option value="cyclingProgram">Cycling program</option>
             </select>
           </label>
 
@@ -727,9 +828,7 @@ export default function Home() {
               <br />
               <select
                 value={toningFocus}
-                onChange={(e) =>
-                  setToningFocus(e.target.value as "full" | "upper" | "lower")
-                }
+                onChange={(e) => setToningFocus(e.target.value as ToningFocus)}
                 style={{
                   padding: 10,
                   marginTop: 4,
@@ -774,7 +873,7 @@ export default function Home() {
             <br />
             <select
               value={difficulty}
-              onChange={(e) => setDifficulty(e.target.value as "easy" | "medium" | "hard")}
+              onChange={(e) => setDifficulty(e.target.value as Difficulty)}
               style={{
                 padding: 10,
                 marginTop: 4,
