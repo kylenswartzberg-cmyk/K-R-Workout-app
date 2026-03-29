@@ -33,7 +33,7 @@ type LibraryWorkout = {
   exercises: LibraryExercise[];
 };
 
-const STORAGE_KEY = "workout-recorder-generator-v5";
+const STORAGE_KEY = "workout-recorder-generator-v6";
 
 const COLORS = {
   page: "#f4f9ff",
@@ -48,83 +48,236 @@ const COLORS = {
   white: "#ffffff",
 };
 
-const WORKOUT_LIBRARY: Record<string, LibraryWorkout[]> = {
-  toning: [
-    {
-      title: "Easy Toning 20",
-      duration: 20,
-      difficulty: "easy",
-      notes: "Short full-body toning session with simple movements.",
-      exercises: [
-        { name: "Bodyweight squats", sets: "2", reps: "12" },
-        { name: "Glute bridges", sets: "2", reps: "15" },
-        { name: "Wall push-ups", sets: "2", reps: "10" },
-      ],
-    },
-    {
-      title: "Easy Toning 30",
-      duration: 30,
-      difficulty: "easy",
-      notes: "Steady controlled session with short rests.",
-      exercises: [
-        { name: "Bodyweight squats", sets: "3", reps: "12" },
-        { name: "Glute bridges", sets: "3", reps: "15" },
-        { name: "Incline push-ups", sets: "3", reps: "10" },
-        { name: "Reverse lunges", sets: "3", reps: "10 each side" },
-      ],
-    },
-    {
-      title: "Medium Toning 30",
-      duration: 30,
-      difficulty: "medium",
-      notes: "Moderate full-body toning with slightly higher effort.",
-      exercises: [
-        { name: "Squats", sets: "3", reps: "15" },
-        { name: "Push-ups", sets: "3", reps: "12" },
-        { name: "Walking lunges", sets: "3", reps: "12 each side" },
-        { name: "Plank", sets: "3", reps: "30 sec" },
-      ],
-    },
-    {
-      title: "Medium Toning 45",
-      duration: 45,
-      difficulty: "medium",
-      notes: "Longer toning session with more total volume.",
-      exercises: [
-        { name: "Jump squats", sets: "4", reps: "12" },
-        { name: "Push-ups", sets: "4", reps: "10-12" },
-        { name: "Reverse lunges", sets: "4", reps: "12 each side" },
-        { name: "Glute bridges", sets: "4", reps: "15" },
-        { name: "Plank shoulder taps", sets: "3", reps: "20" },
-      ],
-    },
-    {
-      title: "Hard Toning 30",
-      duration: 30,
-      difficulty: "hard",
-      notes: "Short but challenging toning circuit.",
-      exercises: [
-        { name: "Jump squats", sets: "4", reps: "15" },
-        { name: "Push-ups", sets: "4", reps: "15" },
-        { name: "Walking lunges", sets: "4", reps: "14 each side" },
-        { name: "Mountain climbers", sets: "4", reps: "30 sec" },
-      ],
-    },
-    {
-      title: "Hard Toning 45",
-      duration: 45,
-      difficulty: "hard",
-      notes: "High-volume toning session with minimal rest.",
-      exercises: [
-        { name: "Jump squats", sets: "5", reps: "15" },
-        { name: "Push-ups", sets: "5", reps: "15" },
-        { name: "Bulgarian split squats", sets: "4", reps: "12 each side" },
-        { name: "Glute bridges", sets: "4", reps: "20" },
-        { name: "Mountain climbers", sets: "4", reps: "40 sec" },
-        { name: "Side plank", sets: "3", reps: "30 sec each side" },
-      ],
-    },
-  ],
+const WORKOUT_LIBRARY = {
+  toning: {
+    full: [
+      {
+        title: "Easy Full Body Toning 20",
+        duration: 20,
+        difficulty: "easy",
+        notes: "Short full-body toning session with simple movements.",
+        exercises: [
+          { name: "Bodyweight squats", sets: "2", reps: "12" },
+          { name: "Glute bridges", sets: "2", reps: "15" },
+          { name: "Wall push-ups", sets: "2", reps: "10" },
+        ],
+      },
+      {
+        title: "Easy Full Body Toning 30",
+        duration: 30,
+        difficulty: "easy",
+        notes: "Steady full-body toning with short rests.",
+        exercises: [
+          { name: "Bodyweight squats", sets: "3", reps: "12" },
+          { name: "Glute bridges", sets: "3", reps: "15" },
+          { name: "Incline push-ups", sets: "3", reps: "10" },
+          { name: "Reverse lunges", sets: "3", reps: "10 each side" },
+        ],
+      },
+      {
+        title: "Medium Full Body Toning 30",
+        duration: 30,
+        difficulty: "medium",
+        notes: "Moderate full-body toning with slightly higher effort.",
+        exercises: [
+          { name: "Squats", sets: "3", reps: "15" },
+          { name: "Push-ups", sets: "3", reps: "12" },
+          { name: "Walking lunges", sets: "3", reps: "12 each side" },
+          { name: "Plank", sets: "3", reps: "30 sec" },
+        ],
+      },
+      {
+        title: "Medium Full Body Toning 45",
+        duration: 45,
+        difficulty: "medium",
+        notes: "Longer full-body toning session with more total volume.",
+        exercises: [
+          { name: "Jump squats", sets: "4", reps: "12" },
+          { name: "Push-ups", sets: "4", reps: "10-12" },
+          { name: "Reverse lunges", sets: "4", reps: "12 each side" },
+          { name: "Glute bridges", sets: "4", reps: "15" },
+          { name: "Plank shoulder taps", sets: "3", reps: "20" },
+        ],
+      },
+      {
+        title: "Hard Full Body Toning 30",
+        duration: 30,
+        difficulty: "hard",
+        notes: "Short but challenging full-body toning circuit.",
+        exercises: [
+          { name: "Jump squats", sets: "4", reps: "15" },
+          { name: "Push-ups", sets: "4", reps: "15" },
+          { name: "Walking lunges", sets: "4", reps: "14 each side" },
+          { name: "Mountain climbers", sets: "4", reps: "30 sec" },
+        ],
+      },
+      {
+        title: "Hard Full Body Toning 45",
+        duration: 45,
+        difficulty: "hard",
+        notes: "High-volume full-body toning session with minimal rest.",
+        exercises: [
+          { name: "Jump squats", sets: "5", reps: "15" },
+          { name: "Push-ups", sets: "5", reps: "15" },
+          { name: "Bulgarian split squats", sets: "4", reps: "12 each side" },
+          { name: "Glute bridges", sets: "4", reps: "20" },
+          { name: "Mountain climbers", sets: "4", reps: "40 sec" },
+          { name: "Side plank", sets: "3", reps: "30 sec each side" },
+        ],
+      },
+    ],
+    upper: [
+      {
+        title: "Easy Upper Body Toning 20",
+        duration: 20,
+        difficulty: "easy",
+        notes: "Gentle upper body session focusing on pressing and posture.",
+        exercises: [
+          { name: "Wall push-ups", sets: "2", reps: "10" },
+          { name: "Arm circles", sets: "2", reps: "30 sec" },
+          { name: "Shoulder taps", sets: "2", reps: "12 each side" },
+        ],
+      },
+      {
+        title: "Easy Upper Body Toning 30",
+        duration: 30,
+        difficulty: "easy",
+        notes: "Steady upper body toning workout with basic bodyweight movements.",
+        exercises: [
+          { name: "Incline push-ups", sets: "3", reps: "10" },
+          { name: "Arm circles", sets: "3", reps: "30 sec" },
+          { name: "Shoulder taps", sets: "3", reps: "12 each side" },
+          { name: "Plank", sets: "3", reps: "20 sec" },
+        ],
+      },
+      {
+        title: "Medium Upper Body Toning 30",
+        duration: 30,
+        difficulty: "medium",
+        notes: "Balanced upper body toning session with moderate effort.",
+        exercises: [
+          { name: "Push-ups", sets: "3", reps: "12" },
+          { name: "Pike push-ups", sets: "3", reps: "8" },
+          { name: "Plank shoulder taps", sets: "3", reps: "20" },
+          { name: "Tricep dips on chair", sets: "3", reps: "10" },
+        ],
+      },
+      {
+        title: "Medium Upper Body Toning 45",
+        duration: 45,
+        difficulty: "medium",
+        notes: "Longer upper body toning workout with more volume.",
+        exercises: [
+          { name: "Push-ups", sets: "4", reps: "12" },
+          { name: "Pike push-ups", sets: "4", reps: "8-10" },
+          { name: "Tricep dips on chair", sets: "4", reps: "12" },
+          { name: "Plank shoulder taps", sets: "4", reps: "20" },
+          { name: "Arm pulses", sets: "3", reps: "30 sec" },
+        ],
+      },
+      {
+        title: "Hard Upper Body Toning 30",
+        duration: 30,
+        difficulty: "hard",
+        notes: "Challenging upper body workout with minimal rest.",
+        exercises: [
+          { name: "Push-ups", sets: "4", reps: "15" },
+          { name: "Pike push-ups", sets: "4", reps: "10" },
+          { name: "Tricep dips on chair", sets: "4", reps: "15" },
+          { name: "Plank shoulder taps", sets: "4", reps: "24" },
+        ],
+      },
+      {
+        title: "Hard Upper Body Toning 45",
+        duration: 45,
+        difficulty: "hard",
+        notes: "High-volume upper body toning session.",
+        exercises: [
+          { name: "Push-ups", sets: "5", reps: "15" },
+          { name: "Pike push-ups", sets: "5", reps: "10" },
+          { name: "Tricep dips on chair", sets: "5", reps: "15" },
+          { name: "Plank shoulder taps", sets: "5", reps: "24" },
+          { name: "Arm pulses", sets: "4", reps: "40 sec" },
+        ],
+      },
+    ],
+    lower: [
+      {
+        title: "Easy Lower Body Toning 20",
+        duration: 20,
+        difficulty: "easy",
+        notes: "Short lower body session focused on glutes and legs.",
+        exercises: [
+          { name: "Bodyweight squats", sets: "2", reps: "12" },
+          { name: "Glute bridges", sets: "2", reps: "15" },
+          { name: "Calf raises", sets: "2", reps: "15" },
+        ],
+      },
+      {
+        title: "Easy Lower Body Toning 30",
+        duration: 30,
+        difficulty: "easy",
+        notes: "Steady lower body toning workout with controlled reps.",
+        exercises: [
+          { name: "Bodyweight squats", sets: "3", reps: "12" },
+          { name: "Reverse lunges", sets: "3", reps: "10 each side" },
+          { name: "Glute bridges", sets: "3", reps: "15" },
+          { name: "Calf raises", sets: "3", reps: "15" },
+        ],
+      },
+      {
+        title: "Medium Lower Body Toning 30",
+        duration: 30,
+        difficulty: "medium",
+        notes: "Moderate lower body toning workout with more volume.",
+        exercises: [
+          { name: "Squats", sets: "3", reps: "15" },
+          { name: "Walking lunges", sets: "3", reps: "12 each side" },
+          { name: "Glute bridges", sets: "3", reps: "18" },
+          { name: "Wall sit", sets: "3", reps: "30 sec" },
+        ],
+      },
+      {
+        title: "Medium Lower Body Toning 45",
+        duration: 45,
+        difficulty: "medium",
+        notes: "Longer lower body toning session for legs and glutes.",
+        exercises: [
+          { name: "Squats", sets: "4", reps: "15" },
+          { name: "Reverse lunges", sets: "4", reps: "12 each side" },
+          { name: "Glute bridges", sets: "4", reps: "20" },
+          { name: "Wall sit", sets: "4", reps: "40 sec" },
+          { name: "Calf raises", sets: "4", reps: "20" },
+        ],
+      },
+      {
+        title: "Hard Lower Body Toning 30",
+        duration: 30,
+        difficulty: "hard",
+        notes: "Short challenging lower body session with minimal rest.",
+        exercises: [
+          { name: "Jump squats", sets: "4", reps: "15" },
+          { name: "Walking lunges", sets: "4", reps: "14 each side" },
+          { name: "Bulgarian split squats", sets: "3", reps: "10 each side" },
+          { name: "Wall sit", sets: "3", reps: "45 sec" },
+        ],
+      },
+      {
+        title: "Hard Lower Body Toning 45",
+        duration: 45,
+        difficulty: "hard",
+        notes: "High-volume lower body toning workout.",
+        exercises: [
+          { name: "Jump squats", sets: "5", reps: "15" },
+          { name: "Bulgarian split squats", sets: "4", reps: "12 each side" },
+          { name: "Walking lunges", sets: "4", reps: "14 each side" },
+          { name: "Glute bridges", sets: "4", reps: "20" },
+          { name: "Wall sit", sets: "4", reps: "45 sec" },
+        ],
+      },
+    ],
+  },
+
   cardio: [
     {
       title: "Easy Cardio 20",
@@ -196,6 +349,7 @@ const WORKOUT_LIBRARY: Record<string, LibraryWorkout[]> = {
       ],
     },
   ],
+
   calisthenics: [
     {
       title: "Easy Calisthenics 20",
@@ -297,10 +451,19 @@ function emptyExercise(): Exercise {
 function getClosestWorkout(
   workoutType: string,
   difficulty: "easy" | "medium" | "hard",
-  duration: number
+  duration: number,
+  toningFocus: "full" | "upper" | "lower"
 ): LibraryWorkout | null {
-  const options = WORKOUT_LIBRARY[workoutType] || [];
-  if (options.length === 0) return null;
+  let options: LibraryWorkout[] = [];
+
+  if (workoutType === "toning") {
+    options = WORKOUT_LIBRARY.toning[toningFocus] || [];
+  } else {
+    options =
+      WORKOUT_LIBRARY[workoutType as keyof typeof WORKOUT_LIBRARY] as LibraryWorkout[];
+  }
+
+  if (!options || options.length === 0) return null;
 
   let sameDifficulty = options.filter((w) => w.difficulty === difficulty);
   if (sameDifficulty.length === 0) sameDifficulty = options;
@@ -379,6 +542,7 @@ export default function Home() {
   const [workoutNotes, setWorkoutNotes] = useState("");
   const [exercises, setExercises] = useState<Exercise[]>([emptyExercise()]);
   const [workoutType, setWorkoutType] = useState("toning");
+  const [toningFocus, setToningFocus] = useState<"full" | "upper" | "lower">("full");
   const [difficulty, setDifficulty] = useState<"easy" | "medium" | "hard">("easy");
   const [duration, setDuration] = useState("20");
   const [exportText, setExportText] = useState("");
@@ -418,12 +582,23 @@ export default function Home() {
   }
 
   function generateWorkout() {
-    const picked = getClosestWorkout(workoutType, difficulty, Number(duration));
+    const picked = getClosestWorkout(
+      workoutType,
+      difficulty,
+      Number(duration),
+      toningFocus
+    );
     if (!picked) return;
 
     setTitle(picked.title);
+
+    const focusText =
+      workoutType === "toning"
+        ? ` ${toningFocus === "full" ? "Full body" : toningFocus === "upper" ? "Upper body" : "Lower body"} focus.`
+        : "";
+
     setWorkoutNotes(
-      `${picked.notes} Generated for ${picked.duration} minutes, ${picked.difficulty} difficulty.`
+      `${picked.notes}${focusText} Generated for ${picked.duration} minutes, ${picked.difficulty} difficulty.`
     );
 
     setExercises(
@@ -545,6 +720,32 @@ export default function Home() {
               <option value="calisthenics">Calisthenics</option>
             </select>
           </label>
+
+          {workoutType === "toning" && (
+            <label>
+              Toning focus
+              <br />
+              <select
+                value={toningFocus}
+                onChange={(e) =>
+                  setToningFocus(e.target.value as "full" | "upper" | "lower")
+                }
+                style={{
+                  padding: 10,
+                  marginTop: 4,
+                  minWidth: 180,
+                  borderRadius: 8,
+                  border: `1px solid ${COLORS.border}`,
+                  background: COLORS.white,
+                  color: COLORS.text,
+                }}
+              >
+                <option value="full">Full body</option>
+                <option value="upper">Upper body</option>
+                <option value="lower">Lower body</option>
+              </select>
+            </label>
+          )}
 
           <label>
             Duration
